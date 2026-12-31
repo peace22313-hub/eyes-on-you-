@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy New Year, My Love ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="floating-hearts-layer" id="ambientHeartsLayer"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+  </div>
+
+  <!-- Global Background Music Controller (Compact Floating Pill) -->
+  <header class="music-bar glass-pill" id="musicBar" aria-label="Background music controls">
+    <button
+      type="button"
+      class="music-mute-btn"
+      id="musicMuteBtn"
+      aria-label="Toggle background music mute"
+      title="Mute / Unmute"
+    >
+      <span class="music-icon" id="musicIcon">🎵</span>
+    </button>
+    <div class="music-meta">
+      <span class="music-title" id="musicTitle">Our Song</span>
+      <span class="music-status" id="musicStatus">Tap Let's Begin</span>
+    </div>
+    <input
+      type="range"
+      id="musicVolume"
+      class="music-volume-slider"
+      min="0"
+      max="1"
+      step="0.05"
+      value="0.5"
+      aria-label="Background music volume"
+    />
+    <audio id="bgMusicAudio" loop preload="none"></audio>
+  </header>
+
+  <!-- Main Screen Viewport -->
+  <main class="app-shell" id="appShell">
+    <!-- SCREEN 1: WELCOME -->
+    <section class="screen active" id="screen-0" data-screen="0" aria-label="Welcome">
+      <div class="screen-inner welcome-layout">
+        <div class="moon-glow" aria-hidden="true">
+          <div class="moon-crater c1"></div>
+          <div class="moon-crater c2"></div>
+        </div>
+
+        <div class="welcome-card glass-card scrapbook-card">
+          <span class="ribbon-tag">✨ 2026 → 2027 ✨</span>
+          <div class="welcome-bears" aria-label="Bubu and Dudu waving">
+            <div class="bear-slot bear-float" data-bear="bubu" data-pose="waving"></div>
+            <div class="bear-slot bear-float-delayed" data-bear="dudu" data-pose="waving"></div>
+          </div>
+
+          <h1 class="serif-title welcome-title" id="welcomeTitle">Happy New Year, My Love ❤️</h1>
+          <p class="welcome-subtitle" id="welcomeSubtitle">A little world made just for you...</p>
+
+          <button type="button" class="btn-primary btn-glow" id="letsBeginBtn">
+            <span id="welcomeBtnText">Let's Begin ❤️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: GAMES -->
+    <section class="screen" id="screen-1" data-screen="1" aria-label="Mini Games">
+      <div class="screen-inner">
+        <div class="section-header">
+          <span class="eyebrow">Play Together</span>
+          <h2 class="serif-title">Our Little Arcade 💕</h2>
+          <p class="section-desc">Three tiny games made to make you smile.</p>
+        </div>
+
+        <!-- Game Selector Tabs -->
+        <div class="game-tabs glass-pill" role="tablist" aria-label="Choose a game">
+          <button type="button" class="game-tab active" data-game-tab="catch" role="tab" aria-selected="true">
+            💖 Catch Hearts
+          </button>
+          <button type="button" class="game-tab" data-game-tab="memory" role="tab" aria-selected="false">
+            🃏 Memory Match
+          </button>
+          <button type="button" class="game-tab" data-game-tab="surprise" role="tab" aria-selected="false">
+            🎁 Surprise
+          </button>
+        </div>
+
+        <!-- Game 1: Catch the Hearts -->
+        <div class="game-panel active glass-card" id="game-catch">
+          <div class="game-hud">
+            <div class="hud-pill">Score: <strong id="catchScore">0</strong></div>
+            <div class="hud-pill">Time: <strong id="catchTimer">25</strong>s</div>
+            <button type="button" class="btn-small" id="catchRestartBtn">Restart ↻</button>
+          </div>
+          <p class="game-hint" id="catchHint">Tap the falling hearts before time runs out!</p>
+          <div class="catch-stage" id="catchStage" aria-label="Falling hearts game area">
+            <div class="catch-overlay-msg" id="catchOverlayMsg">
+              <div class="mini-bear" data-bear="bubu" data-pose="holding-heart"></div>
+              <p>Ready to catch some love?</p>
+              <button type="button" class="btn-primary" id="catchStartBtn">Start Game ❤️</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 2: Our Little Memory Match -->
+        <div class="game-panel glass-card" id="game-memory">
+          <div class="game-hud">
+            <div class="hud-pill">Moves: <strong id="memoryMoves">0</strong></div>
+            <div class="hud-pill">Pairs: <strong id="memoryPairs">0</strong> / 6</div>
+            <button type="button" class="btn-small" id="memoryRestartBtn">Restart ↻</button>
+          </div>
+          <p class="game-hint">Flip two cards at a time to match all 6 pairs! 🃏</p>
+          <div class="memory-stage" id="memoryStage">
+            <span class="memory-deco d1" aria-hidden="true">💗</span>
+            <span class="memory-deco d2" aria-hidden="true">⭐</span>
+            <span class="memory-deco d3" aria-hidden="true">✨</span>
+            <span class="memory-deco d4" aria-hidden="true">💕</span>
+            <div class="memory-grid" id="memoryGrid" aria-label="Memory match card grid"></div>
+            <div class="catch-overlay-msg hidden" id="memoryCompleteOverlay"></div>
+          </div>
+        </div>
+
+        <!-- Game 3: Surprise Button -->
+        <div class="game-panel glass-card" id="game-surprise">
+          <div class="surprise-stage" id="surpriseStage">
+            <div class="surprise-bear-wrap" id="surpriseBearWrap">
+              <div class="mini-bear" data-bear="dudu" data-pose="holding-heart"></div>
+            </div>
+            <div class="surprise-message-box" id="surpriseMessageBox">
+              Tap the button below for a sweet little surprise! ✨
+            </div>
+            <button type="button" class="btn-primary btn-glow" id="surpriseBtn">
+              Reveal a Surprise 💝
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FIRST LOVE LETTER -->
+    <section class="screen" id="screen-2" data-screen="2" aria-label="First Love Letter">
+      <div class="screen-inner center-stage">
+        <div class="section-header">
+          <span class="eyebrow">For Your Eyes Only</span>
+          <h2 class="serif-title">A New Year Letter 💌</h2>
+          <p class="section-desc">Tap the sealed pink envelope to open it.</p>
+        </div>
+
+        <div class="envelope-stage">
+          <div class="bear-corner" data-bear="bubu" data-pose="holding-letter"></div>
+          <button
+            type="button"
+            class="envelope-card envelope-pink"
+            id="firstEnvelopeBtn"
+            aria-label="Open first love letter"
+          >
+            <span class="envelope-flap"></span>
+            <span class="envelope-paper-preview">
+              <span class="preview-lines"></span>
+              <span class="preview-lines short"></span>
+            </span>
+            <span class="envelope-pocket"></span>
+            <span class="heart-seal" aria-hidden="true">❤️</span>
+            <span class="envelope-label" id="firstEnvelopeLabel">Open Your New Year Letter</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: VIDEO MEMORIES (EXACTLY 2) -->
+    <section class="screen" id="screen-3" data-screen="3" aria-label="Video Memories">
+      <div class="screen-inner">
+        <div class="section-header">
+          <span class="eyebrow">Captured Moments</span>
+          <h2 class="serif-title">Video Memories 🎬</h2>
+          <p class="section-desc">Tap a memory card to watch in full screen.</p>
+        </div>
+        <div class="media-grid" id="videoCardsContainer"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: AUDIO MESSAGES (EXACTLY 2) -->
+    <section class="screen" id="screen-4" data-screen="4" aria-label="Audio Messages">
+      <div class="screen-inner">
+        <div class="section-header">
+          <span class="eyebrow">Listen Closely</span>
+          <h2 class="serif-title">Voice Notes For You 🎧</h2>
+          <p class="section-desc">Background music pauses automatically while you listen.</p>
+        </div>
+        <div class="audio-bear-banner">
+          <div class="mini-bear" data-bear="bubu" data-pose="listening"></div>
+          <div class="mini-bear" data-bear="dudu" data-pose="listening"></div>
+        </div>
+        <div class="media-grid" id="audioCardsContainer"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: FINAL LOVE LETTERS -->
+    <section class="screen" id="screen-5" data-screen="5" aria-label="Final Love Letters">
+      <div class="screen-inner">
+        <div class="section-header">
+          <span class="eyebrow">Keep These Close</span>
+          <h2 class="serif-title">Final Love Letters 🌸</h2>
+          <p class="section-desc">Open all three envelopes for a special Bubu &amp; Dudu hug.</p>
+        </div>
+
+        <div class="final-letters-grid" id="finalLettersGrid"></div>
+
+        <!-- Triggered after last final letter is opened & closed -->
+        <div class="hug-celebration glass-card hidden" id="hugCelebration" aria-live="polite">
+          <div class="hug-celebration-bears" data-bear="hug" data-pose="hugging"></div>
+          <p class="hug-celebration-text">Sending you the biggest New Year hug! 🤍🤎</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: ENDING SCREEN -->
+    <section class="screen" id="screen-6" data-screen="6" aria-label="Ending">
+      <div class="screen-inner welcome-layout">
+        <div class="moon-glow ending-moon" aria-hidden="true">
+          <div class="moon-crater c1"></div>
+          <div class="moon-crater c2"></div>
+        </div>
+
+        <div class="welcome-card glass-card scrapbook-card ending-card">
+          <span class="ribbon-tag">✨ Happy New Year ✨</span>
+          <div class="ending-bears" data-bear="hug" data-pose="hugging"></div>
+          <h2 class="serif-title welcome-title" id="endingHeading">Forever Yours ❤️</h2>
+          <p class="ending-message" id="endingMessage"></p>
+          <button type="button" class="btn-primary btn-glow" id="replayBtn">
+            <span id="replayBtnText">Replay Our Story ↺</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-nav glass-nav" id="bottomNav" aria-label="Page navigation">
+    <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous screen">
+      ← Back
+    </button>
+    <div class="nav-progress" id="navProgress" aria-label="Page progress">
+      <span class="progress-text" id="progressText">1 / 7</span>
+      <div class="progress-dots" id="progressDots"></div>
+    </div>
+    <button type="button" class="nav-btn nav-btn-next" id="nextBtn" aria-label="Next screen">
+      Next →
+    </button>
+  </nav>
+
+  <!-- FULL-SCREEN OVERLAY: LETTER READER -->
+  <div class="fullscreen-overlay hidden" id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterOverlayTitle">
+    <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+    <div class="overlay-topbar">
+      <span class="overlay-badge" id="letterOverlayBadge">Love Letter</span>
+      <button type="button" class="overlay-close-btn" id="closeLetterBtn" aria-label="Close letter">✕</button>
+    </div>
+    <div class="overlay-scroll-body">
+      <article class="ivory-letter-sheet">
+        <div class="letter-flower-corner top-left" aria-hidden="true">🌸</div>
+        <div class="letter-flower-corner bottom-right" aria-hidden="true">🎀</div>
+        <h3 class="serif-title letter-sheet-title" id="letterOverlayTitle"></h3>
+        <p class="handwritten letter-salutation" id="letterSalutation"></p>
+        <div class="handwritten letter-paragraphs" id="letterParagraphs"></div>
+        <p class="handwritten letter-signature" id="letterSignature"></p>
+      </article>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN OVERLAY: VIDEO PLAYER -->
+  <div class="fullscreen-overlay hidden" id="videoOverlay" role="dialog" aria-modal="true" aria-labelledby="videoOverlayTitle">
+    <div class="overlay-topbar">
+      <span class="overlay-badge" id="videoOverlayTitle">Video Memory</span>
+      <button type="button" class="overlay-close-btn" id="closeVideoBtn" aria-label="Close video player">✕</button>
+    </div>
+    <div class="overlay-media-center">
+      <div class="video-frame-wrap" id="videoFrameWrap">
+        <video id="videoPlayer" playsinline preload="metadata"></video>
+        <div class="media-missing-placeholder hidden" id="videoMissingPlaceholder">
+          <div class="mini-bear" data-bear="bubu" data-pose="sitting"></div>
+          <h4>Video File Not Added Yet</h4>
+          <p id="videoMissingPath"></p>
+        </div>
+      </div>
+
+      <div class="custom-media-controls glass-card" id="videoControls">
+        <div class="progress-row">
+          <span class="time-label" id="videoCurrentTime">0:00</span>
+          <input type="range" id="videoSeekBar" class="seek-bar" min="0" max="100" value="0" aria-label="Video progress" />
+          <span class="time-label" id="videoDuration">0:00</span>
+        </div>
+        <div class="controls-row">
+          <button type="button" class="btn-primary control-play-btn" id="videoPlayPauseBtn">▶ Play</button>
+          <div class="volume-group">
+            <span aria-hidden="true">🔊</span>
+            <input type="range" id="videoVolumeBar" class="volume-bar" min="0" max="1" step="0.05" value="1" aria-label="Video volume" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN OVERLAY: AUDIO PLAYER -->
+  <div class="fullscreen-overlay hidden" id="audioOverlay" role="dialog" aria-modal="true" aria-labelledby="audioOverlayTitle">
+    <div class="overlay-topbar">
+      <span class="overlay-badge">Voice Message</span>
+      <button type="button" class="overlay-close-btn" id="closeAudioBtn" aria-label="Close audio player">✕</button>
+    </div>
+    <div class="overlay-media-center">
+      <div class="audio-player-card glass-card">
+        <div class="audio-player-bears">
+          <div class="mini-bear" data-bear="dudu" data-pose="listening"></div>
+        </div>
+        <h3 class="serif-title" id="audioOverlayTitle"></h3>
+        <p class="audio-overlay-desc" id="audioOverlayDesc"></p>
+
+        <div class="waveform-bars large" id="overlayWaveform" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span>
+        </div>
+
+        <div class="media-missing-placeholder compact hidden" id="audioMissingPlaceholder">
+          <p id="audioMissingPath"></p>
+        </div>
+
+        <audio id="voiceAudioPlayer" preload="metadata"></audio>
+
+        <div class="custom-media-controls flat">
+          <div class="progress-row">
+            <span class="time-label" id="audioCurrentTime">0:00</span>
+            <input type="range" id="audioSeekBar" class="seek-bar" min="0" max="100" value="0" aria-label="Audio progress" />
+            <span class="time-label" id="audioDuration">0:00</span>
+          </div>
+          <div class="controls-row">
+            <button type="button" class="btn-primary control-play-btn" id="audioPlayPauseBtn">▶ Play</button>
+            <div class="volume-group">
+              <span aria-hidden="true">🔊</span>
+              <input type="range" id="audioVolumeBar" class="volume-bar" min="0" max="1" step="0.05" value="1" aria-label="Audio volume" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/bears.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
